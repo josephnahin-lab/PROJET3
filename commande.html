@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#f4f8f6"/>
+  <meta name="description" content="Finalisez votre demande et contactez le vendeur sur WhatsApp."/>
+  <title>YNNOVIX — Finaliser ma commande</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="marketing-page page-enter">
+  <div class="announcement-bar"><span class="announcement-pulse"></span><b>VOTRE PANIER</b><span>Dernière étape avant d’écrire au vendeur.</span><a href="espace-standard.html#medicaments">Retour au catalogue <span>→</span></a></div>
+  <header class="site-header">
+    <a class="site-brand" href="index.html"><span class="brand-mark">y</span><span>YNNOVIX<span class="brand-dot">.</span></span></a>
+    <a class="site-button site-button-small" href="espace-standard.html#medicaments">Continuer mes achats <span>←</span></a>
+  </header>
+  <main>
+    <section class="client-section checkout-section">
+      <div class="client-section-head"><div><span class="eyebrow">COMMANDE WHATSAPP</span><h1>Finaliser votre demande</h1><p>Choisissez le retrait ou la livraison et vérifiez vos coordonnées. Aucun paiement ne sera effectué sur ce site.</p></div></div>
+      <div class="checkout-layout">
+        <section class="panel checkout-cart-panel" aria-labelledby="checkout-cart-title">
+          <div class="panel-heading"><div><span class="eyebrow">VOTRE SÉLECTION</span><h2 id="checkout-cart-title">Articles du panier</h2></div><a class="quiet-link" href="espace-standard.html#medicaments">Modifier</a></div>
+          <div id="checkout-cart-items" class="checkout-cart-items" aria-live="polite"></div>
+          <p id="checkout-total" class="checkout-total"></p>
+        </section>
+        <section class="panel checkout-details-panel">
+          <span class="eyebrow">INFORMATIONS DE CONTACT</span>
+          <h2>Où souhaitez-vous recevoir votre commande ?</h2>
+          <p id="checkout-account-note" class="checkout-account-note"></p>
+          <form id="checkout-form" class="service-form">
+            <label>Nom complet<input id="checkout-name" name="name" required autocomplete="name"/></label>
+            <label>Téléphone<input id="checkout-phone" name="contact" type="tel" required autocomplete="tel" placeholder="Pour vous joindre sur WhatsApp"/></label>
+            <label class="span-all">Mode de réception
+              <select id="checkout-fulfillment" name="fulfillment" required>
+                <option value="Retrait au point de vente">Passer récupérer</option>
+                <option value="Livraison">Être livré(e)</option>
+              </select>
+            </label>
+            <label id="delivery-address-field" class="span-all hidden">Adresse de livraison
+              <textarea id="checkout-address" name="address" maxlength="300" placeholder="Quartier, rue et indications utiles"></textarea>
+            </label>
+            <p class="span-all checkout-disclaimer">Votre demande et les produits seront récapitulés dans un message WhatsApp. Le vendeur vous confirmera le prix, la disponibilité et le délai. Cette étape ne constitue ni un paiement ni une commande confirmée.</p>
+            <div class="span-all"><button id="checkout-submit" class="site-button" type="submit">Envoyer la demande sur WhatsApp <span>→</span></button><p id="checkout-feedback" class="service-feedback" role="status"></p></div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="site-brand" href="index.html"><span class="brand-mark">y</span><span>YNNOVIX<span class="brand-dot">.</span></span></a><span class="footer-legal">Prototype front-end · Aucun paiement en ligne</span></footer>
+  <script src="commande.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

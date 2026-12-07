@@ -11,7 +11,7 @@ YNNOVIX est un site web en français avec une page d’accueil, un choix d’esp
 3. Choisissez un espace dans `acces.html` : administrateur, médecin, infirmier, sage-femme, pharmacie ou client/standard. Chaque espace propose la connexion ou la création de compte selon le rôle.
 4. En démonstration, les professionnels créent leur profil depuis leur espace; l’administrateur peut aussi ajouter les professionnels et leurs coordonnées dans **Gestion de l’équipe**.
 5. Depuis `compte-standard.html`, le client crée ou retrouve son profil local. `espace-standard.html` rassemble le catalogue, les demandes de commande, les rendez-vous, les conseils généraux, les informations et le contact d’un professionnel.
-6. `gestion-catalogue.html` permet à l’administrateur d’ajouter des produits et leurs images, puis de suivre les demandes de commande, de rendez-vous et de renseignements.
+6. `espace-standard.html` présente les cinq produits des visuels fournis, recadrés en vignettes carrées. Le panier mène à `commande.html`, où le client choisit retrait ou livraison; la demande est enregistrée localement puis préparée dans WhatsApp. Le vendeur et le prix doivent être configurés dans `gestion-catalogue.html`.
 7. Les espaces médecin, infirmier, sage-femme et pharmacie permettent de transmettre une photo d’ordonnance. L’administrateur examine les envois, valide ou refuse avec un motif, puis suit les historiques et les comptes.
 8. Avec Supabase, le parcours actuel est prévu pour l’administration et le médecin. Le raccordement des autres rôles, des services clients, des paiements et de la comptabilité partagée reste à développer côté back-end.
 
@@ -43,13 +43,14 @@ L’espace client reprend une organisation de services inspirée de cefonaf.com 
 
 - Création ou reprise d’un profil client de démonstration.
 - Consultation du catalogue publié par l’administrateur et demandes de commande.
+- Panier conservé entre les pages, avec finalisation par retrait ou livraison et message récapitulatif vers WhatsApp.
 - Demande de rendez-vous et suivi du statut.
 - Envoi de renseignements et lecture d’informations générales de service.
 - Conseils et informations générales d’orientation, sans diagnostic ni prescription automatisés.
 
 ## Mode local et mode Supabase
 
-Le mode local commence avec des tableaux vides : aucun professionnel, client, produit, paiement, historique, commande ou rendez-vous n’est préchargé. Les profils, produits et demandes sont ajoutés par les utilisateurs et mémorisés dans le navigateur. Les photos de prescription ne sont pas partagées entre les pages en mode local. Le solde est calculé selon les validations; l’administrateur peut inscrire un paiement dans le registre local, mais aucun transfert d’argent n’est réalisé. Les formulaires client sont des demandes à confirmer : aucun paiement en ligne, stock synchronisé ou rendez-vous confirmé n’est fourni. Utilisez uniquement des données fictives; ne saisissez aucune donnée médicale ou coordonnée réelle dans cette démonstration.
+Le mode local utilise un catalogue de démonstration à cinq produits basés sur les visuels fournis; les prix restent vides tant qu’ils ne sont pas renseignés dans la gestion du catalogue. Configurez aussi le numéro WhatsApp du vendeur au format international dans cette page. Le panier, les profils, les demandes et les produits ajoutés sont mémorisés dans le navigateur et ne sont pas synchronisés entre appareils. Les photos de prescription ne sont pas partagées entre les pages en mode local. Le solde est calculé selon les validations; l’administrateur peut inscrire un paiement dans le registre local, mais aucun transfert d’argent n’est réalisé. Les commandes sont des demandes à confirmer par le vendeur : aucun paiement en ligne, stock synchronisé ou rendez-vous confirmé n’est fourni. Utilisez uniquement des données fictives; ne saisissez aucune donnée médicale ou coordonnée réelle dans cette démonstration.
 
 Pour les comptes réels, les invitations, le partage des photos et la synchronisation entre appareils, suivez `SUPABASE_SETUP.md`, configurez `supabase-config.js` et hébergez le site en HTTPS ou sur `localhost`.
 
@@ -59,11 +60,12 @@ Pour les comptes réels, les invitations, le partage des photos et la synchronis
 - `acces.html` : choix du rôle.
 - `connexion.html` et `compte-standard.html` : accès et profil client standard de démonstration.
 - `espace-standard.html` : catalogue, commandes, rendez-vous, informations et contact client.
+- `commande.html` et `commande.js` : choix du mode de réception et transmission de la demande au vendeur par WhatsApp.
 - `gestion-catalogue.html` : gestion locale des produits et des demandes.
 - `administrateur.html` et `medecin.html` : pages dédiées.
 - `styles.css` et `site.js` : présentation responsive, transitions et animations.
 - `app.js` : démonstration locale sans données initiales.
-- `standard-app.js`, `compte-standard.js` et `gestion-catalogue.js` : fonctionnalités client et services en mode local.
+- `catalogue-produits.js`, `standard-app.js`, `compte-standard.js` et `gestion-catalogue.js` : catalogue initial et fonctionnalités client en mode local.
 - `supabase-app.js` : authentification et synchronisation.
 - `supabase-schema.sql` : schéma, règles d’accès et notifications.
 - `supabase/functions/invite-doctor/index.ts` : invitations de compte côté serveur.
