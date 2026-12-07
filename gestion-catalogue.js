@@ -64,16 +64,30 @@
     return canvas.toDataURL('image/jpeg', .82);
   }
   function seedCatalog() {
-    if (data.catalogSeeded) return true;
     const seeds = Array.isArray(window.YnnovixSeedProducts) ? window.YnnovixSeedProducts : [];
+    let changed = false;
     seeds.forEach(seed => {
+      const existing = data.products.find(product => product.id === seed.id);
+      if (existing) {
+        if (existing.image !== seed.image) {
+          existing.image = seed.image;
+          changed = true;
+        }
+        return;
+      }
       const exists = data.products.some(product =>
         product.id === seed.id || String(product.name || '').toLocaleLowerCase('fr') === seed.name.toLocaleLowerCase('fr')
       );
-      if (!exists) data.products.push({ ...seed, price: null, availability: 'Disponibilité à confirmer', published: true });
+      if (!exists) {
+        data.products.push({ ...seed, price: null, availability: 'Disponibilité à confirmer', published: true });
+        changed = true;
+      }
     });
-    data.catalogSeeded = true;
-    return save(data);
+    if (!data.catalogSeeded) {
+      data.catalogSeeded = true;
+      changed = true;
+    }
+    return !changed || save(data);
   }
   function createSellerSettings() {
     const form = document.createElement('form');

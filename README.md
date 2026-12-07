@@ -65,8 +65,7 @@ Pour les comptes réels, les invitations, le partage des photos et la synchronis
 - `administrateur.html` et `medecin.html` : pages dédiées.
 - `styles.css` et `site.js` : présentation responsive, transitions et animations.
 - `app.js` : démonstration locale sans données initiales.
-- `catalogue-produits.js`, `standard-app.js`, `compte-standard.js` et `gestion-catalogue.js` : catalogue initial et fonctionnalités client en mode local.
-- `images/produits/` : vignettes JPG statiques utilisées par le catalogue. Incluez ce dossier et ses cinq images dans le dépôt GitHub; leurs URL sont construites depuis le chemin du script pour fonctionner aussi avec GitHub Pages en sous-répertoire.
+- `catalogue-produits.js`, `standard-app.js`, `compte-standard.js` et `gestion-catalogue.js` : catalogue initial autonome (vignettes intégrées au script) et fonctionnalités client en mode local.
 - `supabase-app.js` : authentification et synchronisation.
 - `supabase-schema.sql` : schéma, règles d’accès et notifications.
 - `supabase/functions/invite-doctor/index.ts` : invitations de compte côté serveur.
